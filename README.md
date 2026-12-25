@@ -1,91 +1,139 @@
 <p align="center">
   <br>
-  <img width="500" src="src/img/logo.png" alt="Webpack + Pug">
+  <img width="500" src="src/img/logo.png" alt="PiruBoilerplatePug">
   <br>
   <br>
 </p>
 
 # PiruBoilerplatePug
 
-PiruBoilerplatePug is a lightweight framework for creating static HTML templates efficiently.
+**PiruBoilerplatePug** is a lightweight, modern boilerplate for building static HTML templates with **Webpack 5**, **Pug**, **Sass (`@use`)**, and **Bootstrap 5**.
 
 ## Features
 
-* Utilizes Webpack 5 for streamlined task automation.
-* Built on the foundation of Sass and Pug (formerly Jade).
-* Compiles Pug templates and updates the browser on every change.
-* Detects errors in Sass, Pug, and JavaScript, preventing Webpack crashes.
-* Generates source maps for compiled files.
+- **Webpack 5** build pipeline for development, watch mode, live dev server, and optimized production builds.
+- **Local Pug compilation** (`scripts/pug-plugin.js` & `scripts/pug-loader.js`) with automatic dependency tracking for layouts, includes, and partials — no `html-webpack-plugin` or external Pug loader required.
+- **Modern Sass (`@use`)** with Autoprefixer, Bootstrap 5, and zero deprecation warnings.
+- **Built-in Dark / Light / Auto theme switcher** using Bootstrap 5 color modes.
+- **Modular plugin bundling** into `dist/assets/plugins/<plugin>/`, with self-contained icon font folders for Font Awesome 7 and Bootstrap Icons.
+- **Clean formatted output** via Prettier and automatic cleanup of empty build files.
+
+## Requirements
+
+- **Node.js** `>= 22.11.0`
+- **pnpm** (recommended) or **npm**
 
 ## Getting Started
 
-1. Fork and clone this repository or download it as a ZIP archive.
-2. Run `npm install` (ensure you have an updated npm version and Node.js 6 or higher).
-3. Execute `npm run build` to compile files for production.
-4. Use `npm run dev` to compile files for development.
-5. Utilize `npm run watch` to automatically compile changes.
-6. Start a local server and see instant changes with `npm start`.
-7. Enjoy a streamlined workflow!
+1. Clone the repository:
+
+```bash
+git clone https://github.com/pirulug/PiruBoilerplatePug.git
+cd PiruBoilerplatePug
+```
+
+2. Install dependencies:
+
+```bash
+pnpm install
+```
+
+3. Start the local development server on `http://localhost:8080`:
+
+```bash
+pnpm start
+```
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `pnpm start` | Starts `webpack-dev-server` on port `8080` with live reload |
+| `pnpm run dev` | Compiles the project in `development` mode with source maps |
+| `pnpm run watch` | Watches source files and recompiles on every change |
+| `pnpm run build` | Builds and minifies the project for `production` into `dist/` |
 
 ## Project Structure
 
-1. The **src** folder contains the directory structure for your work.
-2. The **public** folder holds the compiled files ready for production.
-3. Import your Sass partials in `app.scss`; their order is specified in the file.
-4. For Pug, the `pages` directory includes project pages, and `includes` contains reusable components.
-5. In the case of JavaScript, the `modules` folder encompasses importable modules in `app.js`.
-
-
+```text
+PiruBoilerplatePug/
+├── scripts/
+│   ├── pug-loader.js          # Local Webpack Pug loader
+│   └── pug-plugin.js          # Compiles src/view/pages/*.pug into dist/*.html
+├── src/
+│   ├── fonts/                 # Custom project fonts
+│   ├── img/                   # Images (copied to dist/assets/img/)
+│   ├── js/
+│   │   ├── modules/
+│   │   │   ├── bootstrap.js
+│   │   │   └── darkLigthMode.js
+│   │   └── app.js             # Main JS entry point
+│   ├── plugins/               # Optional standalone plugins
+│   │   ├── bootstrapicons/
+│   │   ├── custom/
+│   │   ├── feathericons/
+│   │   ├── fontawesome/
+│   │   └── prism/
+│   ├── scss/                  # Modular Sass architecture (@use)
+│   │   ├── base/
+│   │   ├── components/
+│   │   ├── hacks/
+│   │   ├── layout/
+│   │   ├── pages/
+│   │   ├── utilities/
+│   │   └── app.scss
+│   └── view/                  # Pug templates
+│       ├── config/
+│       │   └── config.pug
+│       ├── includes/
+│       │   ├── dark-ligth.pug
+│       │   ├── footer.pug
+│       │   ├── header.pug
+│       │   └── navbar.pug
+│       ├── layouts/
+│       │   └── layout.pug
+│       └── pages/
+│           ├── components.pug
+│           └── index.pug
+├── postcss.config.js
+├── webpack.config.js
+└── package.json
 ```
-├───📁 src/
-│   ├───📁 fonts/
-│   │   └───📄 piru.ttf
-│   ├───📁 img/
-│   │   ├───📄 logo.png
-│   │   └───📄 piru.jpg
-│   ├───📁 js/
-│   │   ├───📁 modulos/
-│   │   │   ├───📄 bootstrap.js
-│   │   │   └───📄 feathericons.js
-│   │   └───📄 app.js
-│   ├───📁 pug/
-│   │   ├───📁 includes/
-│   │   │   ├───📄 footer.pug
-│   │   │   ├───📄 header.pug
-│   │   │   ├───📄 layout.pug
-│   │   │   ├───📄 navbar.pug
-│   │   │   └───📄 sidebar.pug
-│   │   └───📁 pages/
-│   │       ├───📄 index.pug
-│   │       └───📄 post.pug
-│   └───📁 scss/
-│       ├───📁 base/
-│       │   ├───📄 _reset.scss
-│       │   └───📄 _typografi.scss
-│       ├───📁 components/
-│       │   ├───📄 _button.scss
-│       │   └───📄 _card.scss
-│       ├───📁 config/
-│       │   ├───📄 _functions.scss
-│       │   ├───📄 _mixins.scss
-│       │   └───📄 _variables.scss
-│       ├───📁 hacks/
-│       │   └───📄 _hack.scss
-│       ├───📁 layout/
-│       │   ├───📄 _footer.scss
-│       │   ├───📄 _header.scss
-│       │   └───📄 _wrapper.scss
-│       ├───📁 themes/
-│       │   ├───📄 _dark.scss
-│       │   └───📄 _light.scss
-│       ├───📁 vendors/
-│       │   └───📄 _vendors.scss
-│       └───📄 app.scss
-├───📄 .babelrc
-├───📄 .editorconfig
-├───📄 package-lock.json
-├───📄 package.json
-├───📄 postcss.config.js
-├───📄 README.md
-└───📄 webpack.config.js
+
+## Build Output (`dist/`)
+
+```text
+dist/
+├── index.html
+├── components.html
+└── assets/
+    ├── css/
+    │   └── app.css
+    ├── fonts/
+    ├── img/
+    │   └── logo.png
+    ├── js/
+    │   └── app.js
+    └── plugins/
+        ├── bootstrapicons/
+        │   ├── bootstrapicons.css
+        │   └── fonts/
+        ├── feathericons/
+        │   └── feathericons.js
+        ├── fontawesome/
+        │   ├── fontawesome.css
+        │   └── fonts/
+        └── prism/
+            ├── prism.css
+            └── prism.js
 ```
+
+## Adding Pages & Styles
+
+- **New page**: Create a `.pug` file inside `src/view/pages/` extending `../layouts/layout`. `PugPagesPlugin` automatically compiles it to `dist/<name>.html`.
+- **New Sass partial**: Add it under `src/scss/` and load it with `@use` in `src/scss/app.scss`.
+- **New plugin**: Add an entry in `webpack.config.js` and register its name in `pluginEntries` so it builds into `dist/assets/plugins/<name>/`.
+
+## License
+
+MIT © [Pirulug](LICENSE)
