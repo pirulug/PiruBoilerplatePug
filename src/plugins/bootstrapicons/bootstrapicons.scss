@@ -1,2 +1,3 @@
-$bootstrap-icons-font-dir: "~bootstrap-icons/font/fonts";
-@import "~bootstrap-icons/font/bootstrap-icons.scss";
+@use "~bootstrap-icons/font/bootstrap-icons.scss" with (
+  $bootstrap-icons-font-dir: "~bootstrap-icons/font/fonts"
+);

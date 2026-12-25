@@ -1,7 +1,6 @@
 const Webpack = require("webpack");
 const Path = require("path");
-const Fs = require("fs");
-const HtmlWebpackPlugin = require("html-webpack-plugin");
+const PugPagesPlugin = require("./scripts/pug-plugin");
 
 const PrettifyWebpackPlugin = require("pirulug-prettify-webpack-plugin");
 
@@ -18,14 +17,13 @@ const opts = {
   devBuild: process.env.NODE_ENV !== "production",
 };
 
-// PUG
-const PAGES_DIR = `${Path.resolve(__dirname, "src")}/view/pages`;
-const PAGES = Fs.readdirSync(PAGES_DIR).filter((fileName) =>
-  fileName.endsWith(".pug")
-);
-
-// Genera un número aleatorio entre 1024 y 65535
-const randomPort = Math.floor(Math.random() * (65535 - 1024) + 1024);
+const pluginEntries = new Set([
+  "prism",
+  "custom",
+  "bootstrapicons",
+  "fontawesome",
+  "feathericons",
+]);
 
 module.exports = {
   entry: {
@@ -42,8 +40,14 @@ module.exports = {
   output: {
     path: Path.join(opts.rootDir, "dist"),
     pathinfo: opts.devBuild,
-    filename: "js/[name].js",
-    chunkFilename: "js/[name].js",
+    filename: (pathData) =>
+      pluginEntries.has(pathData.chunk.name)
+        ? "assets/plugins/[name]/[name].js"
+        : "assets/js/[name].js",
+    chunkFilename: (pathData) =>
+      pluginEntries.has(pathData.chunk.name)
+        ? "assets/plugins/[name]/[name].js"
+        : "assets/js/[name].js",
   },
   performance: { hints: false },
   optimization: {
@@ -68,35 +72,27 @@ module.exports = {
     new CleanWebpackPlugin(),
     // Extract css files to seperate bundle
     new MiniCssExtractPlugin({
-      filename: "css/[name].css",
-      chunkFilename: "css/[name].css",
+      filename: (pathData) =>
+        pluginEntries.has(pathData.chunk.name)
+          ? "assets/plugins/[name]/[name].css"
+          : "assets/css/[name].css",
+      chunkFilename: (pathData) =>
+        pluginEntries.has(pathData.chunk.name)
+          ? "assets/plugins/[name]/[name].css"
+          : "assets/css/[name].css",
     }),
     // Copy fonts and images to dist
     new CopyWebpackPlugin({
       patterns: [
-        { from: "src/fonts", to: "fonts" },
-        { from: "src/img", to: "img" },
+        { from: "src/fonts", to: "assets/fonts" },
+        { from: "src/img", to: "assets/img" },
       ],
     }),
-    // Cargar paginas de .pug
-    ...PAGES.map(
-      (page) =>
-        new HtmlWebpackPlugin({
-          template: `${PAGES_DIR}/${page}`,
-          filename: `./${page.replace(/\.pug/, ".html")}`,
-          minify: {
-            collapseWhitespace: false,
-            keepClosingSlash: false,
-            removeComments: false,
-            removeRedundantAttributes: false,
-            removeScriptTypeAttributes: false,
-            removeStyleLinkTypeAttributes: false,
-            useShortDoctype: false,
-            preventAttributesEscaping: false,
-          },
-          inject: false,
-        })
-    ),
+    // Compilar paginas de .pug
+    new PugPagesPlugin({
+      pagesDir: Path.resolve(__dirname, "src/view/pages"),
+      pretty: true,
+    }),
     // Beautify
     new PrettifyWebpackPlugin({
       printWidth: 100,
@@ -148,7 +144,19 @@ module.exports = {
         test: /\.(woff(2)?|ttf|eot|svg)(\?v=\d+\.\d+\.\d+)?$/,
         type: "asset/resource",
         generator: {
-          filename: "fonts/[name][ext]",
+          filename: (pathData) => {
+            const file = (pathData.filename || "").replace(/\\/g, "/");
+            if (file.includes("bootstrap-icons")) {
+              return "assets/plugins/bootstrapicons/fonts/[name][ext]";
+            }
+            if (file.includes("fontawesome")) {
+              return "assets/plugins/fontawesome/fonts/[name][ext]";
+            }
+            if (file.includes("feather-icons")) {
+              return "assets/plugins/feathericons/icons/[name][ext]";
+            }
+            return "assets/fonts/[name][ext]";
+          },
         },
       },
       // Load images
@@ -156,7 +164,7 @@ module.exports = {
         test: /\.(png|jpg|jpeg|gif)(\?v=\d+\.\d+\.\d+)?$/,
         type: "asset/resource",
         generator: {
-          filename: "img/[name][ext]",
+          filename: "assets/img/[name][ext]",
         },
       },
       // Pug
@@ -164,7 +172,7 @@ module.exports = {
         test: /\.pug$/,
         use: [
           {
-            loader: "pirulug-pug-loader",
+            loader: Path.resolve(__dirname, "scripts/pug-loader.js"),
             options: {
               pretty: true,
             },
@@ -186,7 +194,7 @@ module.exports = {
     },
     watchFiles: ["src/**/*"],
     compress: true,
-    port: randomPort,
+    port: 4321,
     // open: {
     //   app: {
     //     name: "firefox",

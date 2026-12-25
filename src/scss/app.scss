@@ -1,31 +1,31 @@
 // Base
-@import "base/reset";
-@import "base/typography";
-@import "base/variables";
+@use "base/reset";
+@use "base/typography";
+@use "base/variables";
 
 // Third-party Libraries
-@import "~bootstrap/scss/bootstrap"; // Bootstrap
+@use "~bootstrap/scss/bootstrap"; // Bootstrap
 
 // Components
-@import "components/buttons";
-@import "components/forms";
-@import "components/modals";
+@use "components/buttons";
+@use "components/forms";
+@use "components/modals";
 
 // Layout
-@import "layout/header";
-@import "layout/footer";
-@import "layout/sidebar";
+@use "layout/header";
+@use "layout/footer";
+@use "layout/sidebar";
 
 // Pages
-@import "pages/home";
-@import "pages/about";
+@use "pages/home";
+@use "pages/about";
 // ... Agregar más estilos de páginas según sea necesario
 
 // Utilities
-@import "utilities/variables";
-@import "utilities/functions";
-@import "utilities/mixins";
-@import "utilities/helpers";
+@use "utilities/variables" as utils-variables;
+@use "utilities/functions";
+@use "utilities/mixins";
+@use "utilities/helpers";
 
 // Additional Styles and Hacks
-@import "hacks/hack";
+@use "hacks/hack";

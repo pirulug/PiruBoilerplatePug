@@ -1,0 +1,72 @@
+extends ../layouts/layout
+
+append config
+  -pageName = 'Componentes'
+
+block styles
+
+block content
+  mixin demoAlert(variant, icon, text)
+    .alert(class=`alert-${variant} d-flex align-items-center` role='alert')
+      i.me-2(class=icon)
+      div #{text}
+
+  // Encabezado
+  .mb-4
+    nav(aria-label='breadcrumb')
+      ol.breadcrumb
+        li.breadcrumb-item
+          a(href='index.html') Inicio
+        li.breadcrumb-item.active(aria-current='page') Componentes
+    h1.h2.fw-bold.mb-2 Componentes demo
+    p.text-body-secondary
+      | Página de referencia usando #[code extends], #[code mixin] y componentes de Bootstrap 5 listos para modo claro y oscuro.
+
+  // Alertas
+  section.mb-4
+    h2.h5.mb-3 Alertas (Mixin de Pug)
+    +demoAlert('primary', 'fa-solid fa-circle-info', 'Crea nuevas vistas agregando archivos .pug en src/view/pages/.')
+    +demoAlert('success', 'fa-solid fa-circle-check', 'Cualquier cambio en layouts o includes recompila automáticamente.')
+
+  .row.g-4
+    // Botones e iconos
+    .col-lg-6
+      section.card.h-100.shadow-sm
+        .card-header.fw-semibold Botones e iconos
+        .card-body
+          .d-flex.flex-wrap.gap-2.mb-3
+            button.btn.btn-primary(type='button')
+              i.fa-solid.fa-rocket.me-1
+              | Primario
+            button.btn.btn-secondary(type='button') Secundario
+            button.btn.btn-success(type='button')
+              i.fa-solid.fa-check.me-1
+              | Éxito
+            button.btn.btn-outline-primary(type='button') Outline
+            button.btn.btn-outline-danger(type='button') Peligro
+          .d-flex.flex-wrap.gap-2
+            span.badge.text-bg-primary Primary
+            span.badge.text-bg-success Success
+            span.badge.text-bg-warning Warning
+            span.badge.text-bg-danger Danger
+
+    // Formulario de ejemplo
+    .col-lg-6
+      section.card.h-100.shadow-sm
+        .card-header.fw-semibold Formulario de ejemplo
+        .card-body
+          form
+            .mb-3
+              label.form-label(for='demoName') Nombre
+              input#demoName.form-control(type='text' placeholder='Tu nombre')
+            .mb-3
+              label.form-label(for='demoEmail') Correo electrónico
+              input#demoEmail.form-control(type='email' placeholder='nombre@ejemplo.com')
+            .mb-3
+              label.form-label(for='demoMessage') Mensaje
+              textarea#demoMessage.form-control(rows='3' placeholder='Escribe un mensaje de prueba...')
+            button.btn.btn-primary(type='submit')
+              i.fa-solid.fa-paper-plane.me-2
+              | Enviar
+
+block scripts

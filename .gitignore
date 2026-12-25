@@ -9,3 +9,6 @@ package-lock.json
 dist
 
 -
+
+pnpm-workspace.yaml
+pnpm-lock.yaml
